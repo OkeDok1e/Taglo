@@ -24,3 +24,27 @@ git clone [https://github.com/OkeDok1e/TuneTagger.git](https://github.com/OkeDok
 cd TuneTagger
 cargo build
 ```
+
+```
+
+```
+
+### Install from GitHub via cargo
+
+```bash
+cargo install --git [https://github.com/OkeDok1e/TuneTagger.git](https://github.com/OkeDok1e/TuneTagger.git)
+```
+
+### Update or uninstall
+
+```bash
+# Update
+cargo install --git [https://github.com/OkeDok1e/TuneTagger.git](https://github.com/OkeDok1e/TuneTagger.git) --force
+
+# Uninstall
+cargo uninstall TuneTagger
+```
+
+```
+
+```
