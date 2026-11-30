@@ -25,10 +25,6 @@ cd TuneTagger
 cargo build
 ```
 
-```
-
-```
-
 ### Install from GitHub via cargo
 
 ```bash
@@ -43,8 +39,4 @@ cargo install --git [https://github.com/OkeDok1e/TuneTagger.git](https://github.
 
 # Uninstall
 cargo uninstall TuneTagger
-```
-
-```
-
 ```
