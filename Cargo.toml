@@ -1,5 +1,5 @@
 [package]
-name = "tag_music_prof"
+name = "TuneTagger"
 version = "0.1.0"
 edition = "2024"
 
