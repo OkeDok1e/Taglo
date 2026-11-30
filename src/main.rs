@@ -2,29 +2,61 @@ mod commands;
 
 use std::env;
 use std::error::Error;
+use std::process;
 
-fn main() -> Result<(), Box<dyn Error>> {
-    let mut args = env::args().skip(1);
-    let command = args
-        .next()
-        .ok_or("Usage: cargo run -- <command> <path/to/song> [args...]")?;
-    let file_path = args
-        .next()
-        .ok_or("Usage: cargo run -- <command> <path/to/song> [args...]")?;
-    let rest: Vec<String> = args.collect();
+fn main() {
+    if let Err(err) = try_main() {
+        eprintln!("Error: {err}");
+        process::exit(1);
+    }
+}
 
-    match command.as_str() {
-        "title" => {
-            let value = rest.into_iter().next();
-            commands::title::run(&file_path, value)?
-        }
-        "artist" => {
-            let value = rest.into_iter().next();
-            commands::artist::run(&file_path, value)?
-        }
-        "genre" => commands::genre::run(&file_path, rest)?,
-        other => return Err(format!("Unknown command: {other}").into()),
+fn try_main() -> Result<(), Box<dyn Error>> {
+    let mut args: Vec<String> = env::args().skip(1).collect();
+
+    if args.is_empty() {
+        return commands::help::run(Vec::new());
     }
 
-    Ok(())
+    let command = args.remove(0);
+
+    match command.as_str() {
+        "help" | "--help" | "-h" => commands::help::run(args),
+        "genre" => {
+            if args.is_empty() {
+                return Err("Missing <file_path> for genre command.".into());
+            }
+            let file_path = args.remove(0);
+            commands::genre::run(&file_path, args)
+        }
+        "artist" => {
+            if args.is_empty() {
+                return Err("Missing <file_path> for artist command.".into());
+            }
+            let file_path = args.remove(0);
+            let new_artist = match args.len() {
+                0 => None,
+                1 => Some(args.remove(0)),
+                _ => return Err("Too many arguments for artist command.".into()),
+            };
+            commands::artist::run(&file_path, new_artist)
+        }
+        "title" => {
+            if args.is_empty() {
+                return Err("Missing <file_path> for title command.".into());
+            }
+            let file_path = args.remove(0);
+            let new_title = match args.len() {
+                0 => None,
+                1 => Some(args.remove(0)),
+                _ => return Err("Too many arguments for title command.".into()),
+            };
+            commands::title::run(&file_path, new_title)
+        }
+        _ => {
+            eprintln!("Unknown command: '{command}'\n");
+            commands::help::run(Vec::new())?;
+            Err("Invalid command.".into())
+        }
+    }
 }
