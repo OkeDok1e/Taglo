@@ -26,14 +26,14 @@ A lightweight command-line tool written in Rust for viewing and editing audio fi
 Install `Taglo` directly from GitHub using Cargo:
 
 ```bash
-cargo install --git [https://github.com/OkeDok1e/Taglo.git](https://github.com/OkeDok1e/Taglo.git)
+cargo install --git https://github.com/OkeDok1e/Taglo.git
 ```
 
 ### Update or Uninstall
 
 ```bash
 # Update
-cargo install --git [https://github.com/OkeDok1e/Taglo.git](https://github.com/OkeDok1e/Taglo.git) --force
+cargo install --git https://github.com/OkeDok1e/Taglo.git --force
 
 # Uninstall
 cargo uninstall Taglo
@@ -42,7 +42,7 @@ cargo uninstall Taglo
 ### Build from Source
 
 ```bash
-git clone [https://github.com/OkeDok1e/Taglo.git](https://github.com/OkeDok1e/Taglo.git)
+git clone https://github.com/OkeDok1e/Taglo.git
 cd Taglo
 cargo build
 ```
@@ -50,40 +50,3 @@ cargo build
 ## Usage
 
 You can run commands directly with `Taglo <command> ...` after installing, or via `cargo run -- <command> ...` during local development.
-
-### Genre Management (`genre`)
-
-Manage up to 5 genre entries stored on an audio file:
-
-| Action              | Command                                               | Description                                               |
-| :------------------ | :---------------------------------------------------- | :-------------------------------------------------------- |
-| **List genres**     | `Taglo genre <file_path>`                             | Displays all genres currently saved on the file           |
-| **Add a genre**     | `Taglo genre <file_path> "<new_genre>"`               | Appends a new genre (up to a maximum of 5)                |
-| **Replace a genre** | `Taglo genre <file_path> "<old_genre>" "<new_genre>"` | Replaces an existing genre (case-insensitive)             |
-| **Delete by name**  | `Taglo genre <file_path> delete "<genre_name>"`       | Removes a matching genre (`remove` also works)            |
-| **Delete by index** | `Taglo genre <file_path> delete <number>`             | Removes the genre at the 1-based index shown when listing |
-
-#### Examples
-
-```bash
-# List current genres on a track
-Taglo genre song.opus
-
-# Add genres
-Taglo genre song.opus "Electronic"
-Taglo genre song.opus "Synthwave"
-
-# Replace an existing genre
-Taglo genre song.opus "Synthwave" "Retrowave"
-
-# Remove a genre by name or list number
-Taglo genre song.opus delete "Electronic"
-Taglo genre song.opus delete 1
-```
-
-## Roadmap
-
-- [x] `genre` — Full CRUD support (list, add, replace, delete)
-- [ ] `artist` — View and edit artist metadata
-- [ ] `title` — View and edit track title metadata
-- [ ] Batch file / directory tagging support
