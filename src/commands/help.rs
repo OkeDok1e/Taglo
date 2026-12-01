@@ -23,11 +23,11 @@ pub fn run(args: Vec<String>) -> Result<(), Box<dyn Error>> {
 }
 
 fn print_all_help() {
-    println!("TuneTagger - Audio metadata CLI");
+    println!("Taglo - Audio metadata CLI");
     println!();
     println!("USAGE:");
-    println!("  TuneTagger <command> [options]");
-    println!("  TuneTagger help [command]");
+    println!("  Taglo <command> [options]");
+    println!("  Taglo help [command]");
     println!();
     println!("COMMANDS:");
     println!("  genre    List, add, replace, or delete genre tags (up to 5)");
@@ -35,31 +35,31 @@ fn print_all_help() {
     println!("  title    View or update track title metadata");
     println!("  help     Show this help message or details for a command");
     println!();
-    println!("Run `TuneTagger help <command>` for detailed usage.");
+    println!("Run `Taglo help <command>` for detailed usage.");
 }
 
 fn print_genre_help() {
     println!("genre - Manage genre tags on an audio file (up to 5 entries)");
     println!();
     println!("USAGE:");
-    println!("  TuneTagger genre <file_path>                   List genres");
-    println!("  TuneTagger genre <file_path> <new_genre>       Add a genre");
-    println!("  TuneTagger genre <file_path> <old> <new>       Replace a genre");
-    println!("  TuneTagger genre <file_path> delete <target>   Remove by name or 1-based index");
+    println!("  Taglo genre <file_path>                   List genres");
+    println!("  Taglo genre <file_path> <new_genre>       Add a genre");
+    println!("  Taglo genre <file_path> <old> <new>       Replace a genre");
+    println!("  Taglo genre <file_path> delete <target>   Remove by name or 1-based index");
 }
 
 fn print_artist_help() {
     println!("artist - View or edit artist metadata");
     println!();
     println!("USAGE:");
-    println!("  TuneTagger artist <file_path>                  List the artist");
-    println!("  TuneTagger artist <file_path> <new artist>     Change artist")
+    println!("  Taglo artist <file_path>                  List the artist");
+    println!("  Taglo artist <file_path> <new artist>     Change artist")
 }
 
 fn print_title_help() {
     println!("title - View or edit track title metadata");
     println!();
     println!("USAGE:");
-    println!("  TuneTagger title <file_path>                   List title");
-    println!("  TuneTagger title <file path> <new title>       Change title");
+    println!("  Taglo title <file_path>                   List title");
+    println!("  Taglo title <file path> <new title>       Change title");
 }
