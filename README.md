@@ -1,4 +1,4 @@
-# TuneTagger
+# Taglo
 
 A lightweight command-line tool written in Rust for viewing and editing audio file metadata tags, built on top of the [`lofty`](https://crates.io/crates/lofty) crate.
 
