@@ -50,3 +50,4 @@ cargo build
 ## Usage
 
 You can run commands directly with `Taglo <command> ...` after installing, or via `cargo run -- <command> ...` during local development.
+List all commands with `Taglo help`.

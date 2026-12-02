@@ -7,6 +7,7 @@ pub fn run(args: Vec<String>) -> Result<(), Box<dyn Error>> {
             "genre" => print_genre_help(),
             "artist" => print_artist_help(),
             "title" => print_title_help(),
+            "album" => print_album_help(),
             "help" => print_all_help(),
             _ => {
                 eprintln!("Unknown help topic: '{topic}'\n");
@@ -33,6 +34,7 @@ fn print_all_help() {
     println!("  genre    List, add, replace, or delete genre tags (up to 5)");
     println!("  artist   View or update artist metadata");
     println!("  title    View or update track title metadata");
+    println!("  album    View or update track album metadata");
     println!("  help     Show this help message or details for a command");
     println!();
     println!("Run `Taglo help <command>` for detailed usage.");
@@ -62,4 +64,12 @@ fn print_title_help() {
     println!("USAGE:");
     println!("  Taglo title <file_path>                   List title");
     println!("  Taglo title <file path> <new title>       Change title");
+}
+
+fn print_album_help() {
+    println!("album - View or edit track album metadata");
+    println!();
+    println!("USAGE:");
+    println!("  Taglo album <file_path>                   List album");
+    println!("  Taglo album <file path> <new album>       Change album");
 }

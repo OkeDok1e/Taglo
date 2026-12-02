@@ -53,6 +53,18 @@ fn try_main() -> Result<(), Box<dyn Error>> {
             };
             commands::title::run(&file_path, new_title)
         }
+        "album" => {
+            if args.is_empty() {
+                return Err("Missing <file_path> for album command.".into());
+            }
+            let file_path = args.remove(0);
+            let new_album = match args.len() {
+                0 => None,
+                1 => Some(args.remove(0)),
+                _ => return Err("Too many arguments for album command".into()),
+            };
+            commands::album::run(&file_path, new_album)
+        }
         _ => {
             eprintln!("Unknown command: '{command}'\n");
             commands::help::run(Vec::new())?;
