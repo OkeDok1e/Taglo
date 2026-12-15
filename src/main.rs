@@ -1,74 +1,68 @@
 mod commands;
+mod config;
 
 use std::env;
 use std::error::Error;
 use std::process;
 
+fn print_usage() {
+    eprintln!("Usage: taglo <command> <file_path> [args...]");
+    eprintln!("       taglo config [args...]");
+    eprintln!("       taglo help [command]");
+    eprintln!();
+    eprintln!("Commands:");
+    eprintln!("  genre  <file_path> [args...]   List, add, delete, or replace genres");
+    eprintln!("  artist <file_path> [args...]   List, add, delete, or replace artists");
+    eprintln!("  album  <file_path> [args...]   List, add, delete, or replace albums");
+    eprintln!("  title  <file_path> [args...]   List, add, delete, or replace titles");
+    eprintln!("  config [args...]               View or update metadata limit settings");
+    eprintln!("  help   [command]               Show detailed help");
+}
+
+fn try_main() -> Result<(), Box<dyn Error>> {
+    let mut args = env::args().skip(1);
+
+    let Some(command) = args.next() else {
+        print_usage();
+        return Err("Missing command.".into());
+    };
+
+    if matches!(command.as_str(), "help" | "-h" | "--help") {
+        let rest: Vec<String> = args.collect();
+        commands::help::run(rest)?;
+        return Ok(());
+    }
+
+    if command == "config" {
+        let rest: Vec<String> = args.collect();
+        commands::config::run(rest)?;
+        return Ok(());
+    }
+
+    let Some(file_path) = args.next() else {
+        print_usage();
+        return Err(format!("Missing <file_path> for '{command}' command.").into());
+    };
+
+    let rest: Vec<String> = args.collect();
+
+    match command.as_str() {
+        "genre" => commands::genre::run(&file_path, rest)?,
+        "artist" => commands::artist::run(&file_path, rest)?,
+        "album" => commands::album::run(&file_path, rest)?,
+        "title" => commands::title::run(&file_path, rest)?,
+        other => {
+            print_usage();
+            return Err(format!("Unknown command: '{other}'").into());
+        }
+    }
+
+    Ok(())
+}
+
 fn main() {
     if let Err(err) = try_main() {
         eprintln!("Error: {err}");
         process::exit(1);
-    }
-}
-
-fn try_main() -> Result<(), Box<dyn Error>> {
-    let mut args: Vec<String> = env::args().skip(1).collect();
-
-    if args.is_empty() {
-        return commands::help::run(Vec::new());
-    }
-
-    let command = args.remove(0);
-
-    match command.as_str() {
-        "help" | "--help" | "-h" => commands::help::run(args),
-        "genre" => {
-            if args.is_empty() {
-                return Err("Missing <file_path> for genre command.".into());
-            }
-            let file_path = args.remove(0);
-            commands::genre::run(&file_path, args)
-        }
-        "artist" => {
-            if args.is_empty() {
-                return Err("Missing <file_path> for artist command.".into());
-            }
-            let file_path = args.remove(0);
-            let new_artist = match args.len() {
-                0 => None,
-                1 => Some(args.remove(0)),
-                _ => return Err("Too many arguments for artist command.".into()),
-            };
-            commands::artist::run(&file_path, new_artist)
-        }
-        "title" => {
-            if args.is_empty() {
-                return Err("Missing <file_path> for title command.".into());
-            }
-            let file_path = args.remove(0);
-            let new_title = match args.len() {
-                0 => None,
-                1 => Some(args.remove(0)),
-                _ => return Err("Too many arguments for title command.".into()),
-            };
-            commands::title::run(&file_path, new_title)
-        }
-        "album" => {
-            if args.is_empty() {
-                return Err("Missing <file_path> for album command.".into());
-            }
-            let file_path = args.remove(0);
-            let new_album = match args.len() {
-                0 => None,
-                1 => Some(args.remove(0)),
-                _ => return Err("Too many arguments for album command".into()),
-            };
-            commands::album::run(&file_path, new_album)
-        }
-        _ => {
-            eprintln!("Unknown command: '{command}'\n");
-            commands::help::run(Vec::new())?;
-            Err("Invalid command.".into())
-        }
     }
 }
