@@ -8,7 +8,7 @@ A lightweight command-line tool written in Rust for viewing and editing audio fi
 ## Features
 
 - Read and update metadata tags directly from the terminal
-- Manage multiple genre entries per audio file (up to 5 genres) without overwriting existing tags
+- Manage multiple genre entries per audio file without overwriting existing tags
 - Case-insensitive matching for replacing or removing existing genres
 
 ## Getting Started
