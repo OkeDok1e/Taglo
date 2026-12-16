@@ -11,12 +11,13 @@ fn print_usage() {
     eprintln!("       taglo help [command]");
     eprintln!();
     eprintln!("Commands:");
-    eprintln!("  genre  <file_path> [args...]   List, add, delete, or replace genres");
-    eprintln!("  artist <file_path> [args...]   List, add, delete, or replace artists");
-    eprintln!("  album  <file_path> [args...]   List, add, delete, or replace albums");
-    eprintln!("  title  <file_path> [args...]   List, add, delete, or replace titles");
-    eprintln!("  config [args...]               View or update metadata limit settings");
-    eprintln!("  help   [command]               Show detailed help");
+    eprintln!("  genre  <file_path> [args...]    List, add, delete, or replace genres");
+    eprintln!("  artist <file_path> [args...]    List, add, delete, or replace artists");
+    eprintln!("  album  <file_path> [args...]    List, add, delete, or replace albums");
+    eprintln!("  title  <file_path> [args...]    List, add, delete, or replace titles");
+    eprintln!("  cover  <file_path> [image_path] Preview or replace cover art");
+    eprintln!("  config [args...]                View or update metadata limit settings");
+    eprintln!("  help   [command]                Show detailed help");
 }
 
 fn try_main() -> Result<(), Box<dyn Error>> {
@@ -51,6 +52,7 @@ fn try_main() -> Result<(), Box<dyn Error>> {
         "artist" => commands::artist::run(&file_path, rest)?,
         "album" => commands::album::run(&file_path, rest)?,
         "title" => commands::title::run(&file_path, rest)?,
+        "cover" => commands::cover::run(&file_path, rest)?,
         other => {
             print_usage();
             return Err(format!("Unknown command: '{other}'").into());
@@ -66,3 +68,4 @@ fn main() {
         process::exit(1);
     }
 }
+
